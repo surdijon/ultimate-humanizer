@@ -4,10 +4,10 @@
 
 **最全面的反AI写作模式技能，适用于 Claude Code、Open Code 和 Hermes Agent。**
 
-[![版本](https://img.shields.io/badge/version-0.2.0-8B5CF6?style=flat-square)]()
-[![许可协议](https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square)]()
-[![模式](https://img.shields.io/badge/patterns-50-8B5CF6?style=flat-square)]()
-[![Agent](https://img.shields.io/badge/Claude%20Code%20-%20Open%20Code%20-%20Hermes-8B5CF6?style=flat-square)]()
+![版本](https://img.shields.io/badge/version-0.2.0-8B5CF6?style=flat-square)
+![许可协议](https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square)
+![模式](https://img.shields.io/badge/patterns-50-8B5CF6?style=flat-square)
+![Agent](https://img.shields.io/badge/Claude%20Code%20-%20Open%20Code%20-%20Hermes-8B5CF6?style=flat-square)
 
 > 融合 5 个开源项目的最佳成果：**blader/humanizer**、**stop-slop**、**Lynote.ai humanize-text**、**Humanizer-zh** 和 **hallmark**。
 > 57+ 原始模式整合为 **50 个独立模式**，带有优先级排序、2 轮自我审核和量化五维评分。

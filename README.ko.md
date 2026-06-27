@@ -4,10 +4,10 @@
 
 **Claude Code, Open Code 및 Hermes Agent를 위한 가장 포괄적인 안티-AI-슬롭 스킬.**
 
-[![Version](https://img.shields.io/badge/version-0.2.0-8B5CF6?style=flat-square)]()
-[![License](https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square)]()
-[![Patterns](https://img.shields.io/badge/patterns-50-8B5CF6?style=flat-square)]()
-[![Agents](https://img.shields.io/badge/Claude%20Code%20-%20Open%20Code%20-%20Hermes-8B5CF6?style=flat-square)]()
+![Version](https://img.shields.io/badge/version-0.2.0-8B5CF6?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square)
+![Patterns](https://img.shields.io/badge/patterns-50-8B5CF6?style=flat-square)
+![Agents](https://img.shields.io/badge/Claude%20Code%20-%20Open%20Code%20-%20Hermes-8B5CF6?style=flat-square)
 
 > 5개의 오픈소스 프로젝트의 장점을 통합: **blader/humanizer**, **stop-slop**, **Lynote.ai humanize-text**, **Humanizer-zh**, **hallmark**.
 > 57개 이상의 원시 패턴을 **50개의 고유 패턴**으로 정리, 우선순위 지정, 2패스 자체 감사, 정량화된 5차원 점수 제공.

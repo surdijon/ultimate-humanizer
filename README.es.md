@@ -4,10 +4,10 @@
 
 **La skill anti-AI-slop más completa para Claude Code, Open Code y Hermes Agent.**
 
-[![Version](https://img.shields.io/badge/version-0.2.0-8B5CF6?style=flat-square)]()
-[![License](https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square)]()
-[![Patterns](https://img.shields.io/badge/patterns-50-8B5CF6?style=flat-square)]()
-[![Agents](https://img.shields.io/badge/Claude%20Code%20-%20Open%20Code%20-%20Hermes-8B5CF6?style=flat-square)]()
+![Version](https://img.shields.io/badge/version-0.2.0-8B5CF6?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square)
+![Patterns](https://img.shields.io/badge/patterns-50-8B5CF6?style=flat-square)
+![Agents](https://img.shields.io/badge/Claude%20Code%20-%20Open%20Code%20-%20Hermes-8B5CF6?style=flat-square)
 
 > Fusiona lo mejor de 5 proyectos open-source: **blader/humanizer**, **stop-slop**, **Lynote.ai humanize-text**, **Humanizer-zh** y **hallmark**.
 > Más de 57 patrones brutos consolidados en **50 patrones únicos** con priorización, auto-auditoría de 2 pasos y puntuación cuantificada en 5 dimensiones.

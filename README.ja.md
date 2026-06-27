@@ -4,10 +4,10 @@
 
 **Claude Code、Open Code、Hermes Agent向けの、最も包括的なAIスラップ対策スキル。**
 
-[![Version](https://img.shields.io/badge/version-0.2.0-8B5CF6?style=flat-square)]()
-[![License](https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square)]()
-[![Patterns](https://img.shields.io/badge/patterns-50-8B5CF6?style=flat-square)]()
-[![Agents](https://img.shields.io/badge/Claude%20Code%20-%20Open%20Code%20-%20Hermes-8B5CF6?style=flat-square)]()
+![Version](https://img.shields.io/badge/version-0.2.0-8B5CF6?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square)
+![Patterns](https://img.shields.io/badge/patterns-50-8B5CF6?style=flat-square)
+![Agents](https://img.shields.io/badge/Claude%20Code%20-%20Open%20Code%20-%20Hermes-8B5CF6?style=flat-square)
 
 > 5つのオープンソースプロジェクトのベストを統合: **blader/humanizer**、**stop-slop**、**Lynote.ai humanize-text**、**Humanizer-zh**、**hallmark**。
 > 57以上の生パターンを**50のユニークなパターン**に統合し、優先順位付け、2パス自己監査、定量化された5次元スコアリングを実現。

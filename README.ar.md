@@ -4,10 +4,10 @@
 
 **أشمل مهارة لمكافحة الركاكة الذكاء الاصطناعي لـ Claude Code و Open Code و Hermes Agent.**
 
-[![Version](https://img.shields.io/badge/version-0.2.0-8B5CF6?style=flat-square)]()
-[![License](https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square)]()
-[![Patterns](https://img.shields.io/badge/patterns-50-8B5CF6?style=flat-square)]()
-[![Agents](https://img.shields.io/badge/Claude%20Code%20-%20Open%20Code%20-%20Hermes-8B5CF6?style=flat-square)]()
+![Version](https://img.shields.io/badge/version-0.2.0-8B5CF6?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square)
+![Patterns](https://img.shields.io/badge/patterns-50-8B5CF6?style=flat-square)
+![Agents](https://img.shields.io/badge/Claude%20Code%20-%20Open%20Code%20-%20Hermes-8B5CF6?style=flat-square)
 
 > يدمج أفضل ما في 5 مشاريع مفتوحة المصدر: **blader/humanizer** و **stop-slop** و **Lynote.ai humanize-text** و **Humanizer-zh** و **hallmark**.
 > تم دمج 57+ نمطاً خاماً في **50 نمطاً فريداً** مع تحديد الأولويات، ومراجعة ذاتية من مرحلتين، وتقييم كمي بخمسة أبعاد.
