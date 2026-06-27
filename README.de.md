@@ -4,14 +4,14 @@
 
 **Die umfassendste Anti-AI-Slop-Skill für Claude Code, Open Code und Hermes Agent.**
 
-![Version](https://img.shields.io/badge/version-0.2.0-8B5CF6?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.3.0-8B5CF6?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square)
 ![Patterns](https://img.shields.io/badge/patterns-50-8B5CF6?style=flat-square)
 ![Agents](https://img.shields.io/badge/Claude%20Code%20-%20Open%20Code%20-%20Hermes-8B5CF6?style=flat-square)
 
 > Vereinigt das Beste aus 5 Open-Source-Projekten: **blader/humanizer**, **stop-slop**, **Lynote.ai humanize-text**, **Humanizer-zh** und **hallmark**.
 > 57+ rohe Muster konsolidiert in **50 einzigartige Muster** mit Priorisierung, 2-stufiger Selbstprüfung und quantifizierter 5-Dimensionen-Bewertung.
-> Funktioniert in jeder Sprache. Besonders leistungsstark auf Französisch. Verbessert sich automatisch mit der Zeit.
+> Optimiert für Französisch. Opt-in-Lernen via `--learn`.
 
 </div>
 
@@ -29,10 +29,10 @@ Die Skill funktioniert in **jeder Sprache**. Französisch hat die reichhaltigste
 
 | Funktion | Bedeutung |
 |----------|-----------|
-| **50 Muster** | 40 universelle + 4 universelle mit FR/EN-Varianten + 6 Google-Spam-Schutz. Keines redundant. Jedes priorisiert. |
+| **50 Muster** | 40 Inhalt/Stil + 4 Einstieg & Verknüpfung + 6 Google-Spam-Schutz. Keines redundant. Jedes priorisiert. |
 | **2-Stufen-Prozess** | Stufe 1: erkennen und umschreiben. Stufe 2: selbst prüfen und bewerten. Endlosschleifen vermieden. |
 | **5-Dimensionen-Bewertung** | Direktheit, Rhythmus, Vertrauen, Authentizität, Dichte – jeweils 1-10 bewertet mit objektiven Verifikationszählern. Schwelle: >35/50. |
-| **Selbstlernend** | Nach jeder Nutzung werden Muster protokolliert. Alle 10 Nutzungen fragt die Skill, ob eine wiederkehrende Phrase ein neues Muster werden soll (+ schreibt in `evolution/proposals.md`). |
+| **Opt-in-Lernen** | Standardmäßig deaktiviert (keinerlei Nebeneffekte). Mit `--learn` protokolliert die Skill wiederkehrende Ausdrücke außerhalb der Muster in `evolution/log.md` und schlägt Kandidaten für `evolution/proposals.md` vor. |
 | **Stimmkalibrierung** | Gib 2-3 Absätze deines Schreibstils mit `--voice`. Die Skill analysiert Satzlänge, Wortschatzniveau, verbale Eigenheiten und reproduziert deine Stimme. |
 | **Schutzregeln** | Code, Zahlen, Namen, Zitate, Markdown-Struktur werden NIE verändert. Anti-Contournement verhindert Prompt-Injection. |
 | **Probelauf-Modus** | `--dry-run` listet erkannte Muster auf, ohne den Text zu verändern. |
@@ -183,14 +183,14 @@ Humanisiere diesen Text: [Text]
 Nur der Text: [Text]
 ```
 
-## Auto-Evolution-System
+## Opt-in-Lernen (`--learn`)
 
-Die Skill verbessert sich mit der Zeit **ohne jegliche Einrichtung**:
+Standardmäßig deaktiviert: keine Nebeneffekte, keine versteckten Kosten. Aktivieren durch Hinzufügen von `--learn`:
 
-1. Nach jeder Nutzung werden gefundene Muster in `evolution/log.md` protokolliert
-2. Nach 10 Nutzungen fragt die Skill: *„[Phrase] erscheint in X/10 Texten und ist nicht in den 50 Mustern. Neues Muster? (ja/nein)"*
+1. Gefundene Muster und verdächtige Ausdrücke werden in `evolution/log.md` protokolliert
+2. Wenn ein Ausdruck außerhalb der Muster 5+ Mal wiederkehrt, schlägt die Skill ihn vor: *„[Ausdruck] wiederholt sich häufig und ist nicht in den 50 Mustern. Neues Muster?"*
 3. Bei Zustimmung schreibt sie den Kandidaten in `evolution/proposals.md`
-4. Du überprüfst später die Vorschläge und integrierst sie manuell in `SKILL.md`
+4. Du überprüfst später die Vorschläge und integrierst sie manuell in SKILL.md
 
 Die Referenzdateien werden NIE automatisch verändert. Der Benutzer entscheidet.
 
@@ -198,15 +198,18 @@ Die Referenzdateien werden NIE automatisch verändert. Der Benutzer entscheidet.
 
 ```
 ultimate-humanizer/
-├── SKILL.md                     Kernanweisung für den KI-Agenten (294 Zeilen)
+├── SKILL.md                     Kernanweisung für den KI-Agenten
 ├── README.md                    Diese Datei
 ├── references/
 │   ├── phrases.md               Phrasenkataloge: Blacklist, Handlungsmacht, Kontraste, Füllphrasen, Adverbien, Einstiege
-│   ├── patterns.md              50 Muster mit detaillierten Vorher/Nachher (471 Zeilen, FR + EN Beispiele)
-│   └── examples.md              3 vollständige Transformationen mit Änderungen
+│   ├── patterns.md              50 Muster mit detaillierten Vorher/Nachher (Französisch)
+│   ├── examples.md              3 vollständige Transformationen mit Änderungen
+│   └── seo-spam.md              Google-Spam-Signale, auf die P45-P50 abzielen
+├── tests/
+│   └── fixtures.md              Eval-Set: 15 KI-Fälle + 5 Falschpositiv-Fallen (Präzision/Recall)
 ├── evolution/
-│   ├── log.md                   Automatisch generiertes Musterprotokoll
-│   ├── stats.md                 Automatisch generierte Musterstatistiken
+│   ├── log.md                   Opt-in-Protokoll (--learn), standardmäßig leer
+│   ├── stats.md                 Opt-in-Statistiken (--learn)
 │   └── proposals.md             Vom Benutzer genehmigte Kandidatenmuster
 └── LICENSE                      MIT
 ```

@@ -4,14 +4,14 @@
 
 **Claude Code, Open Code 및 Hermes Agent를 위한 가장 포괄적인 안티-AI-슬롭 스킬.**
 
-![Version](https://img.shields.io/badge/version-0.2.0-8B5CF6?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.3.0-8B5CF6?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square)
 ![Patterns](https://img.shields.io/badge/patterns-50-8B5CF6?style=flat-square)
 ![Agents](https://img.shields.io/badge/Claude%20Code%20-%20Open%20Code%20-%20Hermes-8B5CF6?style=flat-square)
 
 > 5개의 오픈소스 프로젝트의 장점을 통합: **blader/humanizer**, **stop-slop**, **Lynote.ai humanize-text**, **Humanizer-zh**, **hallmark**.
 > 57개 이상의 원시 패턴을 **50개의 고유 패턴**으로 정리, 우선순위 지정, 2패스 자체 감사, 정량화된 5차원 점수 제공.
-> 모든 언어에서 작동. 프랑스어에서 특히 강력함. 시간이 지남에 따라 자동으로 개선됨.
+> 프랑스어에 최적화. `--learn`으로 옵트인 학습 기능.
 
 </div>
 
@@ -29,10 +29,10 @@
 
 | 특징 | 설명 |
 |---------|---------------|
-| **50개 패턴** | 40개 범용 + FR/EN 변형이 있는 4개 범용 패턴 + 6 Google 스팸 보호. 중복 없음. 각각 우선순위 지정. |
+| **50개 패턴** | 40개 콘텐츠/스타일 + 4개 도입부 & 연결 + 6 Google 스팸 보호. 중복 없음. 각각 우선순위 지정. |
 | **2패스 프로세스** | 패스 1: 감지 및 재작성. 패스 2: 자체 감사 및 점수화. 절대 루프하지 않음. |
 | **5차원 점수화** | 직접성, 리듬, 신뢰도, 진정성, 밀도 — 각 1-10점, 객관적 검증 카운터 포함. 기준: >35/50. |
-| **자가 진화** | 사용 후 패턴이 기록됨. 10회 사용마다 스킬이 반복 구문을 새 패턴으로 제안할지 묻고(`evolution/proposals.md`에 기록). |
+| **옵트인 학습** | 기본적으로 비활성화(부작용 없음). `--learn` 사용 시, 스킬이 패턴 외 반복 표현을 `evolution/log.md`에 기록하고 `evolution/proposals.md`의 후보로 제안. |
 | **음성 보정** | `--voice`와 함께 2-3단락의 작성문을 제공. 스킬이 문장 길이, 어휘 수준, 언어적 특성을 분석하여 사용자의 음성을 재현. |
 | **보호 규칙** | 코드, 숫자, 이름, 인용, 마크다운 구조는 절대 수정하지 않음. 프롬프트 인젝션을 방지하는 안티우회 장치. |
 | **드라이런 모드** | `--dry-run`은 텍스트를 건드리지 않고 감지된 패턴만 나열. |
@@ -183,14 +183,14 @@ Humanize this text: [text]
 Just the text: [text]
 ```
 
-## 자동 진화 시스템
+## 옵트인 학습 (`--learn`)
 
-스킬은 **별도 설정 없이** 시간이 지남에 따라 개선됩니다:
+기본적으로 비활성화: 부작용 없음, 숨겨진 비용 없음. `--learn`을 추가하여 활성화:
 
-1. 사용할 때마다 발견된 패턴이 `evolution/log.md`에 기록됨
-2. 10회 사용 후 스킬이 질문: *"[phrase] appears in X/10 texts and is not in the 50 patterns. New pattern? (yes/no)"*
-3. 예라고 답하면 후보를 `evolution/proposals.md`에 기록
-4. 나중에 제안을 검토하고 수동으로 `SKILL.md`에 통합
+1. 발견된 패턴과 의심스러운 표현이 `evolution/log.md`에 기록됩니다
+2. 같은 패턴 외 표현이 5회 이상 반복되면 스킬이 제안합니다: *"[표현]이 자주 나타나며 50개 패턴에 없습니다. 새 패턴으로 추가할까요?"*
+3. 예라고 답하면 후보를 `evolution/proposals.md`에 기록합니다
+4. 나중에 제안을 검토하고 수동으로 `SKILL.md`에 통합합니다
 
 참조 파일은 절대 자동으로 수정되지 않습니다. 사용자가 결정합니다.
 
@@ -198,16 +198,19 @@ Just the text: [text]
 
 ```
 ultimate-humanizer/
-├── SKILL.md                     Core instruction for the AI agent (294 lines)
-├── README.md                    This file
+├── SKILL.md                     AI 에이전트를 위한 핵심 지침
+├── README.md                    이 파일
 ├── references/
-│   ├── phrases.md               Phrase catalogs: blacklist, agency, contrasts, filler, adverbs, openers
-│   ├── patterns.md              50 patterns with detailed before/after (471 lines, FR + EN examples)
-│   └── examples.md              3 complete transformations with modifications
+│   ├── phrases.md               구문 카탈로그: 금지어, 주체, 대비, 필러, 부사, 도입부
+│   ├── patterns.md              50개 패턴의 상세한 Before/After (프랑스어)
+│   ├── examples.md              3개의 완전한 변환 예시 및 수정 사항
+│   └── seo-spam.md              P45-P50이 대상으로 하는 Google 스팸 신호
+├── tests/
+│   └── fixtures.md              평가 세트: AI 케이스 15개 + 오탐지 트랩 5개 (정밀도/재현율 측정)
 ├── evolution/
-│   ├── log.md                   Auto-generated pattern log
-│   ├── stats.md                 Auto-generated pattern statistics
-│   └── proposals.md             User-approved candidate patterns
+│   ├── log.md                   옵트인 로그 (--learn), 기본값은 비어 있음
+│   ├── stats.md                 옵트인 통계 (--learn)
+│   └── proposals.md             사용자 승인 후보 패턴
 └── LICENSE                      MIT
 ```
 

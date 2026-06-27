@@ -11,7 +11,7 @@
 
 > Fusionne le meilleur de 5 projets open-source : **blader/humanizer**, **stop-slop**, **Lynote.ai humanize-text**, **Humanizer-zh** et **hallmark**.
 > 57+ patterns bruts consolidés en **50 patterns uniques** avec priorisation, auto-vérification en 2 passes et notation quantifiée sur 5 dimensions.
-> Fonctionne dans toutes les langues. Particulièrement puissant en français. S'améliore automatiquement avec le temps.
+> Optimisé pour le français. Apprentissage opt-in via `--learn`.
 
 </div>
 
@@ -29,10 +29,10 @@ Le skill fonctionne dans **toutes les langues**. Le français possède la biblio
 
 | Fonctionnalité | Ce que ça signifie |
 |----------------|--------------------|
-| **50 patterns** | 40 universels + 4 universels avec variantes FR/EN + 6 protection spam Google. Aucun redondant. Chacun priorisé. |
+| **50 patterns** | 40 de fond/style + 4 d'ouverture & liaison + 6 protection spam Google. Aucun redondant. Chacun priorisé. |
 | **Processus en 2 passes** | Passe 1 : détection et réécriture. Passe 2 : auto-vérification et notation. Ne boucle jamais. |
 | **Notation 5 dimensions** | Directeté, Rythme, Confiance, Authenticité, Densité — notées de 1 à 10 avec compteurs de vérification objectifs. Seuil : >35/50. |
-| **Auto-évolution** | Après chaque utilisation, les patterns sont enregistrés. Toutes les 10 utilisations, le skill demande si une expression récurrente doit devenir un nouveau pattern (+ écrit dans `evolution/proposals.md`). |
+| **Apprentissage opt-in** | Désactivé par défaut (zéro effet de bord). Avec `--learn`, le skill journalise les expressions récurrentes hors-patterns dans `evolution/log.md` et propose les candidats pour `evolution/proposals.md`. |
 | **Calibrage vocal** | Fournissez 2-3 paragraphes de votre écriture avec `--voice`. Le skill analyse la longueur des phrases, le niveau de vocabulaire, les tics verbaux et reproduit votre voix. |
 | **Règles de protection** | Le code, les nombres, les noms, les citations, la structure markdown ne sont JAMAIS modifiés. L'anti-contournement empêche l'injection de prompt. |
 | **Mode dry-run** | `--dry-run` liste les patterns détectés sans toucher au texte. |
@@ -187,12 +187,12 @@ Humanise ce texte : [texte]
 Juste le texte : [texte]
 ```
 
-## Système d'auto-évolution
+## Apprentissage opt-in (`--learn`)
 
-Le skill s'améliore avec le temps **sans aucune configuration** :
+Désactivé par défaut : aucun effet de bord, aucun coût caché. Activez-le en ajoutant `--learn` :
 
-1. Après chaque utilisation, les patterns trouvés sont enregistrés dans `evolution/log.md`
-2. Après 10 utilisations, le skill demande : *« [expression] apparaît dans X/10 textes et n'est pas dans les 50 patterns. Nouveau pattern ? (oui/non) »*
+1. Les patterns trouvés et les expressions suspectes sont enregistrés dans `evolution/log.md`
+2. Quand une même expression hors-patterns revient 5+ fois, le skill la propose : *« [expression] revient souvent et n'est pas dans les 50 patterns. Nouveau pattern ? »*
 3. Si vous dites oui, il écrit le candidat dans `evolution/proposals.md`
 4. Vous révisez plus tard les propositions et les intégrez manuellement dans SKILL.md
 
@@ -202,15 +202,18 @@ Les fichiers de référence ne sont JAMAIS modifiés automatiquement. L'utilisat
 
 ```
 ultimate-humanizer/
-├── SKILL.md                     Instruction principale pour l'agent IA (294 lignes)
+├── SKILL.md                     Instruction principale pour l'agent IA
 ├── README.md                    Ce fichier
 ├── references/
 │   ├── phrases.md               Catalogues d'expressions : blacklist, agentivité, contrastes, remplissage, adverbes, ouvertures
-│   ├── patterns.md              50 patterns avec avant/après détaillés (471 lignes, exemples FR + EN)
-│   └── examples.md              3 transformations complètes avec modifications
+│   ├── patterns.md              50 patterns avec avant/après détaillés (français)
+│   ├── examples.md              3 transformations complètes avec modifications
+│   └── seo-spam.md              Signaux spam Google ciblés par P45-P50
+├── tests/
+│   └── fixtures.md              Jeu d'éval : 15 cas IA + 5 anti-faux-positifs (mesure précision/rappel)
 ├── evolution/
-│   ├── log.md                   Journal des patterns généré automatiquement
-│   ├── stats.md                 Statistiques des patterns générées automatiquement
+│   ├── log.md                   Journal opt-in (--learn), vide par défaut
+│   ├── stats.md                 Statistiques opt-in (--learn)
 │   └── proposals.md             Patterns candidats approuvés par l'utilisateur
 └── LICENSE                      MIT
 ```

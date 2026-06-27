@@ -4,14 +4,14 @@
 
 **La skill anti-AI-slop más completa para Claude Code, Open Code y Hermes Agent.**
 
-![Version](https://img.shields.io/badge/version-0.2.0-8B5CF6?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.3.0-8B5CF6?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square)
 ![Patterns](https://img.shields.io/badge/patterns-50-8B5CF6?style=flat-square)
 ![Agents](https://img.shields.io/badge/Claude%20Code%20-%20Open%20Code%20-%20Hermes-8B5CF6?style=flat-square)
 
 > Fusiona lo mejor de 5 proyectos open-source: **blader/humanizer**, **stop-slop**, **Lynote.ai humanize-text**, **Humanizer-zh** y **hallmark**.
 > Más de 57 patrones brutos consolidados en **50 patrones únicos** con priorización, auto-auditoría de 2 pasos y puntuación cuantificada en 5 dimensiones.
-> Funciona en cualquier idioma. Extra potente en francés. Mejora automáticamente con el tiempo.
+> Optimizado para el francés. Aprendizaje opt-in via `--learn`.
 
 </div>
 
@@ -29,10 +29,10 @@ La skill funciona en **cualquier idioma**. El francés tiene la biblioteca de pa
 
 | Característica | Qué significa |
 |---------|---------------|
-| **50 patrones** | 40 universales + 4 universales con variantes FR/EN + 6 protección spam Google. Ninguno redundante. Cada uno priorizado. |
+| **50 patrones** | 40 contenido/estilo + 4 apertura & conexión + 6 protección spam Google. Ninguno redundante. Cada uno priorizado. |
 | **Proceso de 2 pasos** | Paso 1: detectar y reescribir. Paso 2: auto-auditar y puntuar. Nunca se repite en bucle. |
 | **Puntuación en 5 dimensiones** | Directez, Ritmo, Confianza, Autenticidad, Densidad — puntuados 1-10 cada uno con contadores de verificación objetivos. Umbral: >35/50. |
-| **Auto-evolutivo** | Tras cada uso, los patrones se registran. Cada 10 usos, la skill pregunta si una frase recurrente debería convertirse en un nuevo patrón (+ escribe en `evolution/proposals.md`). |
+| **Aprendizaje opt-in** | Desactivado por defecto (cero efectos secundarios). Con `--learn`, la skill registra las expresiones recurrentes fuera de los patrones en `evolution/log.md` y propone candidatos para `evolution/proposals.md`. |
 | **Calibración de voz** | Proporciona 2-3 párrafos de tu escritura con `--voice`. La skill analiza longitud de oraciones, nivel de vocabulario, muletillas y reproduce tu voz. |
 | **Reglas de protección** | El código, números, nombres, citas y estructura markdown NUNCA se modifican. Anti-contourneamiento previene inyección de prompt. |
 | **Modo dry-run** | `--dry-run` lista los patrones detectados sin tocar el texto. |
@@ -183,12 +183,12 @@ Humaniza este texto: [texto]
 Solo el texto: [texto]
 ```
 
-## Sistema de auto-evolución
+## Aprendizaje opt-in (`--learn`)
 
-La skill mejora con el tiempo **sin necesidad de configuración**:
+Desactivado por defecto: sin efectos secundarios, sin costes ocultos. Actívalo añadiendo `--learn`:
 
-1. Tras cada uso, los patrones encontrados se registran en `evolution/log.md`
-2. Después de 10 usos, la skill pregunta: *"[frase] aparece en X/10 textos y no está en los 50 patrones. ¿Nuevo patrón? (sí/no)"*
+1. Los patrones encontrados y las expresiones sospechosas se registran en `evolution/log.md`
+2. Cuando una misma expresión fuera de los patrones reaparece 5+ veces, la skill la propone: *"[expresión] reaparece a menudo y no está en los 50 patrones. ¿Nuevo patrón?"*
 3. Si dices que sí, escribe el candidato en `evolution/proposals.md`
 4. Más tarde revisas las propuestas y las integras manualmente en SKILL.md
 
@@ -198,15 +198,18 @@ Los archivos de referencia NUNCA se modifican automáticamente. El usuario decid
 
 ```
 ultimate-humanizer/
-├── SKILL.md                     Instrucción central para el agente AI (294 líneas)
+├── SKILL.md                     Instrucción central para el agente AI
 ├── README.md                    Este archivo
 ├── references/
 │   ├── phrases.md               Catálogos de frases: lista negra, agencia, contrastes, relleno, adverbios, aperturas
-│   ├── patterns.md              50 patrones con antes/después detallado (471 líneas, ejemplos FR + EN)
-│   └── examples.md              3 transformaciones completas con modificaciones
+│   ├── patterns.md              50 patrones con antes/después detallado (francés)
+│   ├── examples.md              3 transformaciones completas con modificaciones
+│   └── seo-spam.md              Señales de spam de Google objetivo de P45-P50
+├── tests/
+│   └── fixtures.md              Conjunto de evaluación: 15 casos IA + 5 trampas de falsos positivos (precisión/recall)
 ├── evolution/
-│   ├── log.md                   Registro de patrones auto-generado
-│   ├── stats.md                 Estadísticas de patrones auto-generadas
+│   ├── log.md                   Registro opt-in (--learn), vacío por defecto
+│   ├── stats.md                 Estadísticas opt-in (--learn)
 │   └── proposals.md             Patrones candidatos aprobados por el usuario
 └── LICENSE                      MIT
 ```

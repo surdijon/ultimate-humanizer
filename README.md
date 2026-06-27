@@ -11,7 +11,7 @@
 
 > Merges the best of 5 open-source projects: **blader/humanizer**, **stop-slop**, **Lynote.ai humanize-text**, **Humanizer-zh**, and **hallmark**.
 > 57+ raw patterns consolidated into **50 unique patterns** with prioritization, 2-pass self-audit, and quantified 5-dimension scoring.
-> Works in any language. Extra powerful in French. Automatically improves over time.
+> Optimized for French. Opt-in learning via `--learn`.
 
 </div>
 
@@ -23,16 +23,16 @@
 
 A single command **detects and removes AI writing patterns** from any text, replacing them with authentic human writing. It does NOT just "clean up" -- it adds voice, rhythm, and intentional imperfection.
 
-The skill works in **any language**. French has the richest pattern library (dedicated phrase catalogs). English is well covered (P41-P50 plus pattern adaptation). Other languages work via universal concepts.
+The skill is **optimized for French**: patterns, markers, and examples are calibrated for French text. On other languages it applies the general concepts (binary contrast, false agency, filler, meta-commentary) without a dedicated word list, at reduced precision.
 
 ## Key features
 
 | Feature | What it means |
 |---------|---------------|
-| **50 patterns** | 40 universal + 4 universal with FR/EN variants + 6 Google spam protection. None redundant. Each prioritised. |
+| **50 patterns** | 40 content/style + 4 opener & connective + 6 Google spam protection. None redundant. Each prioritised. |
 | **2-pass process** | Pass 1: detect and rewrite. Pass 2: self-audit and score. Never loops. |
 | **5-dimension scoring** | Directness, Rhythm, Trust, Authenticity, Density -- scored 1-10 each with objective verification counters. Threshold: >35/50. |
-| **Self-evolving** | After each use, patterns are logged. Every 10 uses, the skill asks if a recurring phrase should become a new pattern (+ writes to `evolution/proposals.md`). |
+| **Opt-in learning** | Off by default (zero side effects). With `--learn`, the skill logs recurring off-pattern phrases to `evolution/log.md` and proposes candidates for `evolution/proposals.md`. |
 | **Voice calibration** | Provide 2-3 paragraphs of your writing with `--voice`. The skill analyzes sentence length, vocabulary level, verbal tics, and reproduces your voice. |
 | **Protection rules** | Code, numbers, names, citations, markdown structure are NEVER modified. Anti-contournement prevents prompt injection. |
 | **Dry-run mode** | `--dry-run` lists detected patterns without touching the text. |
@@ -183,12 +183,12 @@ Humanize this text: [text]
 Just the text: [text]
 ```
 
-## Auto-evolution system
+## Opt-in learning (`--learn`)
 
-The skill improves over time **without any setup**:
+Off by default: no side effects, no hidden cost. Enable it by adding `--learn`:
 
-1. After each use, patterns found are logged to `evolution/log.md`
-2. After 10 uses, the skill asks: *"[phrase] appears in X/10 texts and is not in the 50 patterns. New pattern? (yes/no)"*
+1. Patterns found and suspicious phrases are logged to `evolution/log.md`
+2. When the same off-pattern phrase recurs 5+ times, the skill proposes it: *"[phrase] recurs often and is not in the 50 patterns. New pattern?"*
 3. If you say yes, it writes the candidate to `evolution/proposals.md`
 4. You later review proposals and integrate into SKILL.md manually
 
@@ -198,15 +198,18 @@ The reference files are NEVER modified automatically. The user decides.
 
 ```
 ultimate-humanizer/
-├── SKILL.md                     Core instruction for the AI agent (294 lines)
+├── SKILL.md                     Core instruction for the AI agent
 ├── README.md                    This file
 ├── references/
 │   ├── phrases.md               Phrase catalogs: blacklist, agency, contrasts, filler, adverbs, openers
-│   ├── patterns.md              50 patterns with detailed before/after (471 lines, FR + EN examples)
-│   └── examples.md              3 complete transformations with modifications
+│   ├── patterns.md              50 patterns with detailed before/after (French)
+│   ├── examples.md              3 complete transformations with modifications
+│   └── seo-spam.md              Google spam signals targeted by P45-P50
+├── tests/
+│   └── fixtures.md              Eval set: 15 AI cases + 5 false-positive traps (precision/recall)
 ├── evolution/
-│   ├── log.md                   Auto-generated pattern log
-│   ├── stats.md                 Auto-generated pattern statistics
+│   ├── log.md                   Opt-in log (--learn), empty by default
+│   ├── stats.md                 Opt-in statistics (--learn)
 │   └── proposals.md             User-approved candidate patterns
 └── LICENSE                      MIT
 ```

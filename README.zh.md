@@ -4,14 +4,14 @@
 
 **最全面的反AI写作模式技能，适用于 Claude Code、Open Code 和 Hermes Agent。**
 
-![版本](https://img.shields.io/badge/version-0.2.0-8B5CF6?style=flat-square)
+![版本](https://img.shields.io/badge/version-0.3.0-8B5CF6?style=flat-square)
 ![许可协议](https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square)
 ![模式](https://img.shields.io/badge/patterns-50-8B5CF6?style=flat-square)
 ![Agent](https://img.shields.io/badge/Claude%20Code%20-%20Open%20Code%20-%20Hermes-8B5CF6?style=flat-square)
 
 > 融合 5 个开源项目的最佳成果：**blader/humanizer**、**stop-slop**、**Lynote.ai humanize-text**、**Humanizer-zh** 和 **hallmark**。
 > 57+ 原始模式整合为 **50 个独立模式**，带有优先级排序、2 轮自我审核和量化五维评分。
-> 支持任何语言。法语版本尤为强大。随使用自动改进。
+> 针对法语优化。通过 `--learn` 启用学习功能。
 
 </div>
 
@@ -29,10 +29,10 @@
 
 | 特性 | 说明 |
 |---------|---------------|
-| **50 种模式** | 40 个通用 + 4 个通用带法/英变体 + 6 个谷歌垃圾邮件防护。无一冗余。各有优先级。 |
+| **50 种模式** | 40 个内容/风格 + 4 个开头与连接 + 6 个谷歌垃圾邮件防护。无一冗余。各有优先级。 |
 | **2 轮处理** | 第 1 轮：检测并重写。第 2 轮：自我审核并评分。永不循环。 |
 | **五维评分** | 直接度、节奏、可信度、真实性、密度——每项 1-10 分，配客观验证计数器。阈值：>35/50。 |
-| **自我进化** | 每次使用后记录模式。每 10 次使用，技能询问是否将高频短语纳入新模式（写入 `evolution/proposals.md`）。 |
+| **学习功能（可选）** | 默认关闭（零副作用）。使用 `--learn` 后，技能将模式外的高频表达记录到 `evolution/log.md`，并为 `evolution/proposals.md` 提出候选。 |
 | **语音校准** | 提供 2-3 段你的写作样本，配合 `--voice`。技能分析句子长度、词汇水平、语气特征，并复现你的风格。 |
 | **保护规则** | 代码、数字、名称、引文、Markdown 结构**永远不被修改**。反注入机制防止提示注入。 |
 | **试运行模式** | `--dry-run` 列出检测到的模式而不修改文本。 |
@@ -183,13 +183,13 @@ Humanize this text: [文本]
 Just the text: [文本]
 ```
 
-## 自动进化系统
+## 学习功能（可选）（`--learn`）
 
-该技能**无需任何配置**即可随时间改进：
+默认关闭：无副作用，无隐性成本。添加 `--learn` 即可启用：
 
-1. 每次使用后，检测到的模式将记录到 `evolution/log.md`
-2. 使用 10 次后，技能会询问：*"[短语] 在 X/10 段文本中出现，且不在 50 种模式中。是否设为新模式？(yes/no)"*
-3. 如果回答 yes，它将候选写入 `evolution/proposals.md`
+1. 检测到的模式和可疑表达将记录到 `evolution/log.md`
+2. 当同一个模式外表达出现 5 次以上时，技能会提出建议：*"[表达] 频繁出现，且不在 50 种模式中。是否设为新模式？"*
+3. 如果回答是，它将候选写入 `evolution/proposals.md`
 4. 你之后审查候选，手动整合到 `SKILL.md` 中
 
 参考文件**永远不会被自动修改**。由用户决定。
@@ -198,15 +198,18 @@ Just the text: [文本]
 
 ```
 ultimate-humanizer/
-├── SKILL.md                     AI Agent 的核心指令（294 行）
+├── SKILL.md                     AI Agent 的核心指令
 ├── README.md                    本文件
 ├── references/
 │   ├── phrases.md               短语目录：黑名单、拟人、对比、填充、副词、开头
-│   ├── patterns.md              50 种模式详细前后对比（471 行，法 + 英示例）
-│   └── examples.md              3 个完整转换示例及修改过程
+│   ├── patterns.md              50 种模式详细前后对比（法语）
+│   ├── examples.md              3 个完整转换示例及修改过程
+│   └── seo-spam.md              P45-P50 针对的 Google 垃圾邮件信号
+├── tests/
+│   └── fixtures.md              评估集：15 个 AI 案例 + 5 个误报陷阱（精确率/召回率测量）
 ├── evolution/
-│   ├── log.md                   自动生成的模式日志
-│   ├── stats.md                 自动生成的模式统计
+│   ├── log.md                   可选日志（--learn），默认为空
+│   ├── stats.md                 可选统计（--learn）
 │   └── proposals.md             用户批准的候选模式
 └── LICENSE                      MIT
 ```

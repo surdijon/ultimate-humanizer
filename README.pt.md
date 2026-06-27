@@ -4,14 +4,14 @@
 
 **O skill anti-AI-slop mais abrangente para Claude Code, Open Code e Hermes Agent.**
 
-![Version](https://img.shields.io/badge/version-0.2.0-8B5CF6?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.3.0-8B5CF6?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square)
 ![Patterns](https://img.shields.io/badge/patterns-50-8B5CF6?style=flat-square)
 ![Agents](https://img.shields.io/badge/Claude%20Code%20-%20Open%20Code%20-%20Hermes-8B5CF6?style=flat-square)
 
 > Une o melhor de 5 projetos open-source: **blader/humanizer**, **stop-slop**, **Lynote.ai humanize-text**, **Humanizer-zh** e **hallmark**.
 > 57+ padrões brutos consolidados em **50 padrões únicos** com priorização, auto-auditoria de 2 passagens e pontuação quantificada em 5 dimensões.
-> Funciona em qualquer idioma. Extramente poderoso em Francês. Melhora automaticamente com o tempo.
+> Otimizado para o francês. Aprendizado opt-in via `--learn`.
 
 </div>
 
@@ -29,10 +29,10 @@ O skill funciona em **qualquer idioma**. O Francês tem a biblioteca de padrões
 
 | Funcionalidade | O que significa |
 |---------|---------------|
-| **50 padrões** | 40 universais + 4 universais com variantes FR/EN + 6 proteção spam Google. Nenhum redundante. Cada um priorizado. |
+| **50 padrões** | 40 conteúdo/estilo + 4 abertura & conexão + 6 proteção spam Google. Nenhum redundante. Cada um priorizado. |
 | **Processo de 2 passagens** | Passagem 1: detectar e reescrever. Passagem 2: auto-auditar e pontuar. Nunca entra em loop. |
 | **Pontuação em 5 dimensões** | Clareza, Ritmo, Credibilidade, Autenticidade, Densidade — pontuados de 1 a 10 cada, com contadores de verificação objetiva. Limiar: >35/50. |
-| **Auto-evolução** | Após cada uso, os padrões são registrados. A cada 10 usos, o skill pergunta se uma frase recorrente deve se tornar um novo padrão (+ escreve em `evolution/proposals.md`). |
+| **Aprendizado opt-in** | Desativado por padrão (zero efeitos colaterais). Com `--learn`, o skill registra expressões recorrentes fora dos padrões em `evolution/log.md` e propõe candidatos para `evolution/proposals.md`. |
 | **Calibragem de voz** | Forneça 2-3 parágrafos da sua escrita com `--voice`. O skill analisa tamanho das frases, nível de vocabulário, cacoetes verbais e reproduz sua voz. |
 | **Regras de proteção** | Código, números, nomes, citações, estrutura markdown NUNCA são modificados. Anti-contorno evita injeção de prompt. |
 | **Modo simulação** | `--dry-run` lista os padrões detectados sem modificar o texto. |
@@ -183,12 +183,12 @@ Humanize este texto: [texto]
 Apenas o texto: [texto]
 ```
 
-## Sistema de auto-evolução
+## Aprendizado opt-in (`--learn`)
 
-O skill melhora com o tempo **sem nenhuma configuração**:
+Desativado por padrão: sem efeitos colaterais, sem custos ocultos. Ative adicionando `--learn`:
 
-1. Após cada uso, os padrões encontrados são registrados em `evolution/log.md`
-2. Após 10 usos, o skill pergunta: *"[frase] aparece em X/10 textos e não está entre os 50 padrões. Novo padrão? (sim/não)"*
+1. Os padrões encontrados e as expressões suspeitas são registrados em `evolution/log.md`
+2. Quando uma mesma expressão fora dos padrões recorre 5+ vezes, o skill a propõe: *"[expressão] recorre com frequência e não está entre os 50 padrões. Novo padrão?"*
 3. Se você disser sim, ele escreve o candidato em `evolution/proposals.md`
 4. Posteriormente, você revisa as propostas e integra no SKILL.md manualmente
 
@@ -198,15 +198,18 @@ Os arquivos de referência NUNCA são modificados automaticamente. O usuário de
 
 ```
 ultimate-humanizer/
-├── SKILL.md                     Instrução principal para o agente de IA (294 linhas)
+├── SKILL.md                     Instrução principal para o agente de IA
 ├── README.md                    Este arquivo
 ├── references/
 │   ├── phrases.md               Catálogos de frases: lista negra, agência, contrastes, enchimento, advérbios, aberturas
-│   ├── patterns.md              50 padrões com antes/depois detalhados (471 linhas, exemplos FR + EN)
-│   └── examples.md              3 transformações completas com modificações
+│   ├── patterns.md              50 padrões com antes/depois detalhados (francês)
+│   ├── examples.md              3 transformações completas com modificações
+│   └── seo-spam.md              Sinais de spam do Google visados por P45-P50
+├── tests/
+│   └── fixtures.md              Conjunto de avaliação: 15 casos IA + 5 armadilhas de falsos positivos (precisão/recall)
 ├── evolution/
-│   ├── log.md                   Registro de padrões gerado automaticamente
-│   ├── stats.md                 Estatísticas de padrões geradas automaticamente
+│   ├── log.md                   Registro opt-in (--learn), vazio por padrão
+│   ├── stats.md                 Estatísticas opt-in (--learn)
 │   └── proposals.md             Padrões candidatos aprovados pelo usuário
 └── LICENSE                      MIT
 ```

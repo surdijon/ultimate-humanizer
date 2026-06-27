@@ -1,5 +1,5 @@
 # Evolution Log — Ultimate Humanizer
 
-Format: `date | mots | patterns_detectes | patterns_absents_suspects`
-Ajouté automatiquement par le skill à chaque utilisation.
+Format: `mots | patterns_detectes | phrases_suspectes`
+Rempli uniquement en mode opt-in `--learn`. Vide par défaut.
 

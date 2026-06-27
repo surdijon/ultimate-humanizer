@@ -1,13 +1,13 @@
 # Stats d'évolution — Ultimate Humanizer
 
-Mis à jour automatiquement après la session.
+Mis à jour uniquement en mode opt-in `--learn`. Vide par défaut.
 
 ## Fréquence des patterns
 ```
 
 ```
 
-## Phrases suspectes (hors 40 patterns)
+## Phrases suspectes (hors 50 patterns)
 ```
 
 ```

@@ -4,14 +4,14 @@
 
 **Claude Code、Open Code、Hermes Agent向けの、最も包括的なAIスラップ対策スキル。**
 
-![Version](https://img.shields.io/badge/version-0.2.0-8B5CF6?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.3.0-8B5CF6?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square)
 ![Patterns](https://img.shields.io/badge/patterns-50-8B5CF6?style=flat-square)
 ![Agents](https://img.shields.io/badge/Claude%20Code%20-%20Open%20Code%20-%20Hermes-8B5CF6?style=flat-square)
 
 > 5つのオープンソースプロジェクトのベストを統合: **blader/humanizer**、**stop-slop**、**Lynote.ai humanize-text**、**Humanizer-zh**、**hallmark**。
 > 57以上の生パターンを**50のユニークなパターン**に統合し、優先順位付け、2パス自己監査、定量化された5次元スコアリングを実現。
-> あらゆる言語で動作。フランス語で特に強力。時間とともに自動的に改善。
+> フランス語に最適化。`--learn` でオプトインの学習機能。
 
 </div>
 
@@ -29,10 +29,10 @@
 
 | 機能 | 意味 |
 |---------|---------------|
-| **50パターン** | 40のユニバーサル＋4つのFR/ENバリアント付きユニバーサル + 6 Googleスパムプロテクション。重複なし。それぞれに優先順位あり。 |
+| **50パターン** | 40のコンテンツ/スタイル + 4つの書き出し＆つなぎ + 6 Googleスパムプロテクション。重複なし。それぞれに優先順位あり。 |
 | **2パス処理** | パス1：検出して書き換え。パス2：自己監査してスコアリング。ループしません。 |
 | **5次元スコアリング** | 直接性、リズム、信頼性、真正性、密度 — 各1〜10で客観的検証カウンター付き。閾値：>35/50。 |
-| **自己進化** | 使用後毎にパターンを記録。10回使用ごとに、スキルが繰り返しフレーズを新しいパターンにするか提案（`evolution/proposals.md`に書き込み）。 |
+| **オプトイン学習** | デフォルトで無効（副作用ゼロ）。`--learn` を使用すると、スキルがパターン外の繰り返し表現を `evolution/log.md` に記録し、`evolution/proposals.md` への候補として提案。 |
 | **ボイスキャリブレーション** | `--voice`であなたの文章を2〜3段落提供。スキルが文章長、語彙レベル、口癖を分析し、あなたの声を再現。 |
 | **保護ルール** | コード、数字、名前、引用、マークダウン構造は絶対に変更しません。プロンプトインジェクション防止の迂回防止機能付き。 |
 | **ドライラン** | `--dry-run`でテキストに触れずに検出パターンを一覧表示。 |
@@ -183,13 +183,13 @@ Humanize this text: [テキスト]
 Just the text: [テキスト]
 ```
 
-## 自動進化システム
+## オプトイン学習（`--learn`）
 
-スキルは**設定不要で**時間とともに改善します:
+デフォルトで無効：副作用なし、隠れたコストなし。`--learn` を追加して有効化：
 
-1. 使用後毎に、検出されたパターンが `evolution/log.md` に記録されます
-2. 10回使用後、スキルが質問: *「[フレーズ]がX/10のテキストに出現し、50パターンにありません。新しいパターンにしますか？（yes/no）」*
-3. yesと答えると、候補が `evolution/proposals.md` に書き込まれます
+1. 検出されたパターンと疑わしい表現が `evolution/log.md` に記録されます
+2. 同じパターン外の表現が5回以上繰り返されると、スキルが提案します：*「[表現] が頻繁に出現し、50パターンにありません。新しいパターンにしますか？」*
+3. 「はい」と答えると、候補が `evolution/proposals.md` に書き込まれます
 4. 後で提案を確認し、手動で `SKILL.md` に統合します
 
 参照ファイルは自動的には変更されません。ユーザーが決定します。
@@ -198,15 +198,18 @@ Just the text: [テキスト]
 
 ```
 ultimate-humanizer/
-├── SKILL.md                     AIエージェント向けコア指示（294行）
+├── SKILL.md                     AIエージェント向けコア指示
 ├── README.md                    このファイル
 ├── references/
 │   ├── phrases.md               フレーズカタログ：禁止語、主体性、対比、フィラー、副詞、書き出し
-│   ├── patterns.md              50パターンの詳細なBefore/After（471行、FR＋ENの例）
-│   └── examples.md              3つの完全な変換例と変更箇所
+│   ├── patterns.md              50パターンの詳細なBefore/After（フランス語）
+│   ├── examples.md              3つの完全な変換例と変更箇所
+│   └── seo-spam.md              P45-P50が対象とするGoogleスパムシグナル
+├── tests/
+│   └── fixtures.md              評価セット：15のAIケース + 5の誤検出トラップ（精度/再現率測定）
 ├── evolution/
-│   ├── log.md                   自動生成パターンログ
-│   ├── stats.md                 自動生成パターン統計
+│   ├── log.md                   オプトインログ（--learn）、デフォルトは空
+│   ├── stats.md                 オプトイン統計（--learn）
 │   └── proposals.md             ユーザー承認済み候補パターン
 └── LICENSE                      MIT
 ```
